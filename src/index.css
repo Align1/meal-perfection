@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Bebas+Neue&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  
+  --color-brand-black: #111111;
+  --color-brand-amber: #F7A35F;
+  --color-brand-cream: #F5F0E8;
+  --color-brand-red: #FF3131;
+  --color-brand-card: #1A1A1A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-black text-brand-cream font-sans antialiased;
+  }
+}
+
+.bg-texture {
+  background-image: radial-gradient(circle at 2px 2px, rgba(247, 163, 95, 0.05) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.dish-base {
+  @apply aspect-square rounded-full border-8 border-[#2a2a2a] shadow-[0_40px_80px_rgba(0,0,0,0.6)] bg-[radial-gradient(circle,_#222_0%,_#000_100%)] relative overflow-hidden;
+}
+
+.food-rice {
+  @apply absolute inset-[20px] rounded-full bg-[radial-gradient(circle_at_30%_30%,_#fff_0%,_#f5f0e8_70%)] opacity-90;
+  filter: contrast(1.1);
+}
